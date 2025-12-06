@@ -1,0 +1,291 @@
+{
+  "themes": {
+    "dark": {
+      "bg": "#2B2B2B",
+      "fg": "#A9B7C6",
+      "insert_bg": "white",
+      "select_bg": "#214283"
+    },
+    "light": {
+      "bg": "#FFFFFF",
+      "fg": "#000000",
+      "insert_bg": "black",
+      "select_bg": "#ADD8E6"
+    },
+    "monokai": {
+      "bg": "#272822",
+      "fg": "#F8F8F2",
+      "insert_bg": "#F8F8F0",
+      "select_bg": "#49483E"
+    },
+    "solarized_dark": {
+      "bg": "#002B36",
+      "fg": "#839496",
+      "insert_bg": "#839496",
+      "select_bg": "#073642"
+    }
+  },
+  
+  "languages": {
+    "python": {
+      "patterns": {
+        "keyword": {
+          "regex": "\\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\\b"
+        },
+        "namespace_keyword": {
+          "regex": "\\b(import|from|as)\\b"
+        },
+        "builtin": {
+          "regex": "\\b(abs|all|any|ascii|bin|bool|breakpoint|bytearray|bytes|callable|chr|classmethod|compile|complex|delattr|dict|dir|divmod|enumerate|eval|exec|filter|float|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|int|isinstance|issubclass|iter|len|list|locals|map|max|memoryview|min|next|object|oct|open|ord|pow|print|property|range|repr|reversed|round|set|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|vars|zip|__import__)\\b"
+        },
+        "comment": {
+          "regex": "#.*"
+        },
+        "multiline_string": {
+          "regex": "('''[\\s\\S]*?'''|\"\"\"[\\s\\S]*?\"\"\")"
+        },
+        "string": {
+          "regex": "('[^'\\\\]*(?:\\\\.[^'\\\\]*)*'|\"[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*\")"
+        },
+        "number": {
+          "regex": "\\b(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?\\b|\\b0[xX][0-9a-fA-F]+\\b|\\b0[oO][0-7]+\\b|\\b0[bB][01]+\\b"
+        },
+        "decorator": {
+          "regex": "^\\s*@\\w+",
+          "flags": ["MULTILINE"]
+        },
+        "class": {
+          "regex": "\\bclass\\s+(\\w+)"
+        },
+        "function": {
+          "regex": "\\bdef\\s+(\\w+)\\s*\\(|\\blambda\\b"
+        },
+        "operator": {
+          "regex": "([\\+\\-\\*/%=&|\\^~<>!]=?|\\*\\*?|//?|<<?|>>?|:=|@|\\.\\.\\.)"
+        },
+        "punctuation": {
+          "regex": "[{}[\\](),.:;]"
+        }
+      },
+      "tag_order": [
+        "multiline_string",
+        "string",
+        "comment",
+        "decorator",
+        "class",
+        "function",
+        "namespace_keyword",
+        "keyword",
+        "builtin",
+        "number",
+        "operator",
+        "punctuation"
+      ]
+    },
+    
+    "csharp": {
+      "patterns": {
+        "keyword": {
+          "regex": "\\b(public|private|protected|internal|protected internal|private protected|abstract|async|await|const|event|extern|in|out|override|readonly|sealed|static|unsafe|virtual|volatile|if|else|switch|case|default|do|for|foreach|while|break|continue|goto|return|yield|try|catch|finally|throw|namespace|using|class|struct|enum|interface|record|delegate|bool|byte|sbyte|char|decimal|double|float|int|uint|long|ulong|short|ushort|object|string|dynamic|var|as|is|new|sizeof|stackalloc|typeof|nameof|default|delegate|unchecked|checked|lock|operator|params|ref|this|base|get|set|init|value|when|where|partial|global|notnull|true|false|null)\\b"
+        },
+        "access_modifier": {
+          "regex": "\\b(public|private|protected|internal)\\b"
+        },
+        "type": {
+          "regex": "\\b(bool|byte|sbyte|char|decimal|double|float|int|uint|long|ulong|short|ushort|object|string|dynamic|var|void)\\b"
+        },
+        "builtin": {
+          "regex": "\\b(Action|Func|Predicate|Comparer|Converter|EventHandler|String|Int32|Int64|Double|Single|Decimal|Boolean|Char|Byte|SByte|Int16|UInt16|UInt32|UInt64|Object|Array|List|Dictionary|HashSet|Queue|Stack|Tuple|ValueTuple|DateTime|TimeSpan|Guid|Math|Console|Environment|GC|AppDomain|Assembly|Type|Task|ValueTask|CancellationToken|Parallel|Thread|File|Directory|Path|Stream|MemoryStream|StreamReader|StreamWriter|XmlDocument|JsonSerializer)\\b"
+        },
+        "linq_keyword": {
+          "regex": "\\b(from|where|select|group|into|orderby|join|let|in|on|equals|by|ascending|descending)\\b"
+        },
+        "comment": {
+          "regex": "//.*"
+        },
+        "multiline_comment": {
+          "regex": "/\\*[\\s\\S]*?\\*/"
+        },
+        "xml_comment": {
+          "regex": "///.*"
+        },
+        "string": {
+          "regex": "@\"[^\"]*\"|\"[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*\"|'[^'\\\\]*(?:\\\\.[^'\\\\]*)*'"
+        },
+        "interpolated_string": {
+          "regex": "\\$@\"[^\"]*\"|\\$\"[^\"\\\\{]*\\{[^}]*\\}[^\"\\\\{]*\""
+        },
+        "number": {
+          "regex": "\\b(?:\\d+\\.?\\d*|\\.\\d+)(?:[fFdDmM]?|[eE][+-]?\\d+[fFdDmM]?)?\\b|\\b0[xX][0-9a-fA-F]+[uUlL]?\\b|\\b0[bB][01]+[uUlL]?\\b"
+        },
+        "class": {
+          "regex": "\\b(class|struct|interface|record|enum)\\s+(\\w+)"
+        },
+        "function": {
+          "regex": "\\b(?:public|private|protected|internal|static|virtual|override|abstract|async)?\\s+(?:[\\w<>,\\.\\s]+\\s+)?(\\w+)\\s*\\("
+        },
+        "namespace": {
+          "regex": "\\bnamespace\\s+([\\w\\.]+)"
+        },
+        "namespace_keyword": {
+          "regex": "\\busing\\s"
+        },
+        "operator": {
+          "regex": "([\\+\\-\\*/%=&|\\^~<>!]=?|\\*\\*?|//?|<<?|>>?|=>|\\.\\.\\.|\\?\\?\\.?|\\?\\.|\\?[:!])"
+        },
+        "punctuation": {
+          "regex": "[{}[\\](),.;]"
+        }
+      },
+      "tag_order": [
+        "xml_comment",
+        "multiline_comment",
+        "comment",
+        "interpolated_string",
+        "string",
+        "namespace_keyword",
+        "access_modifier",
+        "type",
+        "class",
+        "function",
+        "linq_keyword",
+        "keyword",
+        "builtin",
+        "number",
+        "operator",
+        "punctuation"
+      ]
+    },
+    
+    "javascript": {
+      "patterns": {
+        "keyword": {
+          "regex": "\\b(var|let|const|function|class|if|else|for|while|do|switch|case|break|continue|return|try|catch|finally|throw|new|delete|typeof|instanceof|in|of|export|import|default|extends|implements|interface|package|private|protected|public|static|yield|await|async|true|false|null|undefined|this|super)\\b"
+        },
+        "builtin": {
+          "regex": "\\b(console|window|document|navigator|JSON|Math|Date|RegExp|String|Number|Boolean|Array|Object|Function|Promise|Set|Map|Error|Symbol|Proxy|Reflect|Intl|parseInt|parseFloat|isNaN|isFinite|decodeURI|decodeURIComponent|encodeURI|encodeURIComponent|eval|alert|confirm|prompt)\\b"
+        },
+        "comment": {
+          "regex": "//.*|/\\*[\\s\\S]*?\\*/"
+        },
+        "string": {
+          "regex": "'[^'\\\\]*(?:\\\\.[^'\\\\]*)*'|\"[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*\"|`[^`\\\\]*(?:\\\\.[^`\\\\]*)*`"
+        },
+        "number": {
+          "regex": "\\b(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?\\b|\\b0[xX][0-9a-fA-F]+\\b|\\b0[oO][0-7]+\\b|\\b0[bB][01]+\\b"
+        },
+        "function": {
+          "regex": "\\bfunction\\s+(\\w+)\\s*\\(|\\b(\\w+)\\s*=\\s*(?:function|\\(|=>)"
+        },
+        "class": {
+          "regex": "\\bclass\\s+(\\w+)"
+        },
+        "operator": {
+          "regex": "([\\+\\-\\*/%=&|\\^~<>!]=?|\\*\\*?|//?|<<?|>>?|===|!==|=>|\\.\\.\\.|\\?\\?|\\?\\.)"
+        },
+        "punctuation": {
+          "regex": "[{}[\\](),.:;]"
+        },
+        "regex_literal": {
+          "regex": "/(?![\\s])(?:[^/\\\\]|\\\\.)*/(?:[gimuy]*)\\b"
+        }
+      },
+      "tag_order": [
+        "comment",
+        "string",
+        "regex_literal",
+        "class",
+        "function",
+        "keyword",
+        "builtin",
+        "number",
+        "operator",
+        "punctuation"
+      ]
+    },
+    
+    "html": {
+      "patterns": {
+        "tag": {
+          "regex": "<\\/?[a-zA-Z][^>]*>"
+        },
+        "comment": {
+          "regex": "<!--[\\s\\S]*?-->"
+        },
+        "doctype": {
+          "regex": "<!DOCTYPE[^>]*>"
+        },
+        "attribute": {
+          "regex": "\\b([a-zA-Z-]+)\\s*="
+        },
+        "string": {
+          "regex": "'[^'\\\\]*(?:\\\\.[^'\\\\]*)*'|\"[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*\""
+        }
+      },
+      "tag_order": [
+        "comment",
+        "doctype",
+        "tag",
+        "attribute",
+        "string"
+      ]
+    }
+  },
+  
+  "tags": {
+    "default": {
+      "keyword": {"foreground": "#CC7832", "font": ["Consolas", 10, "bold"]},
+      "string": {"foreground": "#6A8759"},
+      "comment": {"foreground": "#808080", "font": ["Consolas", 10, "italic"]},
+      "multiline_comment": {"foreground": "#808080", "font": ["Consolas", 10, "italic"]},
+      "function": {"foreground": "#FFC66D"},
+      "class": {"foreground": "#4EC9B0"},
+      "number": {"foreground": "#6897BB"},
+      "operator": {"foreground": "#A9B7C6"},
+      "builtin": {"foreground": "#94558D"},
+      "decorator": {"foreground": "#BBB529"},
+      "punctuation": {"foreground": "#CCCCCC"},
+      "namespace_keyword": {"foreground": "#CC7832", "font": ["Consolas", 10, "bold"]},
+      "type": {"foreground": "#4FC1FF"},
+      "access_modifier": {"foreground": "#C586C0", "font": ["Consolas", 10, "bold"]},
+      "xml_comment": {"foreground": "#57A64A", "font": ["Consolas", 10, "italic"]},
+      "linq_keyword": {"foreground": "#DCDCAA", "font": ["Consolas", 10, "bold"]},
+      "namespace": {"foreground": "#4EC9B0"},
+      "interpolated_string": {"foreground": "#6A8759"},
+      "regex_literal": {"foreground": "#DCDCAA"},
+      "tag": {"foreground": "#4EC9B0"},
+      "doctype": {"foreground": "#808080", "font": ["Consolas", 10, "italic"]},
+      "attribute": {"foreground": "#9CDCFE"}
+    },
+    
+    "themes": {
+      "light": {
+        "keyword": {"foreground": "#0000FF"},
+        "string": {"foreground": "#A31515"},
+        "comment": {"foreground": "#008000", "font": ["Consolas", 10, "italic"]},
+        "function": {"foreground": "#795E26"},
+        "class": {"foreground": "#2B91AF"},
+        "number": {"foreground": "#098658"},
+        "builtin": {"foreground": "#795E26"}
+      },
+      "monokai": {
+        "keyword": {"foreground": "#F92672"},
+        "string": {"foreground": "#E6DB74"},
+        "comment": {"foreground": "#75715E", "font": ["Consolas", 10, "italic"]},
+        "function": {"foreground": "#A6E22E"},
+        "class": {"foreground": "#A6E22E"},
+        "number": {"foreground": "#AE81FF"},
+        "builtin": {"foreground": "#66D9EF"}
+      },
+      "solarized_dark": {
+        "keyword": {"foreground": "#859900"},
+        "string": {"foreground": "#2AA198"},
+        "comment": {"foreground": "#586E75", "font": ["Consolas", 10, "italic"]},
+        "function": {"foreground": "#268BD2"},
+        "class": {"foreground": "#CB4B16"},
+        "number": {"foreground": "#D33682"},
+        "builtin": {"foreground": "#B58900"}
+      }
+    }
+  }
+}

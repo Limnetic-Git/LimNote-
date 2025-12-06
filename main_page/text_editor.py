@@ -31,6 +31,8 @@ class TextEditor:
         self.app.bind_all("<Control-o>", self.open_file)
         self.app.bind_all("<Control-n>", self.new_file)
         self.app.bind_all("<Control-q>", lambda e: self.destroy())
+        self.app.bind_all("<BackSpace>", self.handle_backspace)  
+        self.app.bind_all("<Control-BackSpace>", self.handle_ctrl_backspace) 
         
     def update_current_file_name(self):
         self.current_file_name = self.tabview.get()
@@ -55,6 +57,75 @@ class TextEditor:
         self.app.bind_all("<Control-y>", lambda e: text.edit_redo())
         text.bind("<Tab>", self.indent_selection)
         text.bind('<Shift-ISO_Left_Tab>', self.unindent_selection)
+        
+    def handle_backspace(self, event=None):
+        if not self.current_file_name:
+            return
+            
+        editor = self.editors[self.current_file_name]
+        cursor_pos = editor.index(tk.INSERT)
+        line_start = editor.index(f"{cursor_pos} linestart")
+        cursor_col = int(cursor_pos.split('.')[1])
+        if cursor_col >= 4:
+            chars_before_cursor = editor.get(f"{cursor_pos} - 4 chars", cursor_pos)
+            if chars_before_cursor == "    ":  
+                editor.delete(f"{cursor_pos} - 4 chars", cursor_pos)
+                editor.edit_separator()
+                return "break"
+        return None
+        
+    def handle_ctrl_backspace(self, event=None):
+        """Удаление слова по Ctrl+Backspace"""
+        if not self.current_file_name:
+            return
+            
+        editor = self.editors[self.current_file_name]
+        cursor_pos = editor.index(tk.INSERT)
+
+        line_start = editor.index(f"{cursor_pos} linestart")
+        text_before_cursor = editor.get(line_start, cursor_pos)
+        
+        if not text_before_cursor.strip():
+            delete_start = line_start
+        else:
+            words = []
+            current_word = ""
+            
+            for char in reversed(text_before_cursor):
+                if char.isspace():
+                    if current_word:
+                        words.append(current_word[::-1])
+                        current_word = ""
+                    words.append(char)
+                else:
+                    current_word += char
+            
+            if current_word:
+                words.append(current_word[::-1])
+            
+            if words and words[0].isspace():
+                delete_chars = 0
+                for char in words[0]:
+                    delete_chars += 1
+                delete_start = f"{cursor_pos} - {delete_chars} chars"
+            else:
+                delete_chars = 0
+                i = 0
+                while i < len(words) and words[i].isspace():
+                    delete_chars += len(words[i])
+                    i += 1
+                    
+                if i < len(words):
+                    delete_chars += len(words[i])
+                
+                delete_start = f"{cursor_pos} - {delete_chars} chars" if delete_chars > 0 else cursor_pos
+    
+        if delete_start != cursor_pos:
+            editor.delete(delete_start, cursor_pos)
+            editor.edit_separator()
+            return "break"
+        
+        return None
         
     def handle_enter_key(self, event=None):
         if not self.current_file_name:
@@ -148,8 +219,8 @@ class TextEditor:
             file_path = filedialog.askopenfilename(
                 title="Выберите файл",
                 filetypes=[
-                    ("Текстовые файлы", "*.txt"),
                     ("Языки программирования", "*.json *.py *.cpp *.h *.cs"),
+                    ("Текстовые файлы", "*.txt"),
                     ("Все файлы", "*.*")])
             
         file_name = file_path.split('/')[-1]
@@ -166,8 +237,8 @@ class TextEditor:
         file_path = filedialog.asksaveasfilename(
             title="Создать файл",
             filetypes=[
-                ("Текстовые файлы", "*.txt"),
                 ("Языки программирования", "*.json *.py *.cpp *.h *.cs"),
+                ("Текстовые файлы", "*.txt"),
                 ("Все файлы", "*.*")
             ])
         if file_path:
