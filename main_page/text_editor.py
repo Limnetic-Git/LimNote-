@@ -12,11 +12,16 @@ class TextEditor:
     def __init__(self, app, actions_bar):
         self.app = app
         
+        self.actions_bar = actions_bar
         actions_bar.open_file_button.configure(command=self.open_file)
         actions_bar.create_new_file_button.configure(command=self.new_file)
         
         self.tabview = ctk.CTkTabview(self.app)
         self.tabview.pack(fill='both', expand=True, padx=5, pady=5)
+        
+        self.actions_bar.create_page_action_buttons()
+        self.actions_bar.close_page_button.configure(command=self.delete_tab)
+        
         print(f"CustomTkinter version: {ctk.__version__}")
         
         self.editors = {}
@@ -37,8 +42,16 @@ class TextEditor:
     def update_current_file_name(self):
         self.current_file_name = self.tabview.get()
         
+        
+    def delete_tab(self):
+        self.update_current_file_name()
+        self.tabview.delete(self.current_file_name)
+        del self.editors[self.current_file_name]
+        del self.editors_paths[self.current_file_name]
+        
     def add_tab(self, file_name, file_path):
         self.tabview.add(file_name)
+        
         self.editors_paths[file_name] = file_path
         self.editors[file_name] = HighlightedText(self.tabview.tab(file_name),
                             language=('csharp' if file_name.split('.')[-1] == 'cs' else 'python'),
@@ -64,62 +77,57 @@ class TextEditor:
             
         editor = self.editors[self.current_file_name]
         cursor_pos = editor.index(tk.INSERT)
-        line_start = editor.index(f"{cursor_pos} linestart")
+        
+        line_num = int(cursor_pos.split('.')[0])
         cursor_col = int(cursor_pos.split('.')[1])
-        if cursor_col >= 4:
-            chars_before_cursor = editor.get(f"{cursor_pos} - 4 chars", cursor_pos)
-            if chars_before_cursor == "    ":  
-                editor.delete(f"{cursor_pos} - 4 chars", cursor_pos)
+
+        if cursor_col == 0:
+            return None
+            
+        if cursor_col >= 3:
+            check_start = f"{line_num}.{cursor_col - 3}"
+            last_four_chars = editor.get(check_start, cursor_pos)
+            
+            if last_four_chars == "   ": 
+                editor.delete(check_start, cursor_pos)
                 editor.edit_separator()
                 return "break"
         return None
         
     def handle_ctrl_backspace(self, event=None):
-        """Удаление слова по Ctrl+Backspace"""
         if not self.current_file_name:
             return
             
         editor = self.editors[self.current_file_name]
         cursor_pos = editor.index(tk.INSERT)
-
+        
         line_start = editor.index(f"{cursor_pos} linestart")
         text_before_cursor = editor.get(line_start, cursor_pos)
-        
+
         if not text_before_cursor.strip():
             delete_start = line_start
         else:
-            words = []
-            current_word = ""
+            pos = cursor_pos
+            in_word = False
             
-            for char in reversed(text_before_cursor):
-                if char.isspace():
-                    if current_word:
-                        words.append(current_word[::-1])
-                        current_word = ""
-                    words.append(char)
-                else:
-                    current_word += char
-            
-            if current_word:
-                words.append(current_word[::-1])
-            
-            if words and words[0].isspace():
-                delete_chars = 0
-                for char in words[0]:
-                    delete_chars += 1
-                delete_start = f"{cursor_pos} - {delete_chars} chars"
-            else:
-                delete_chars = 0
-                i = 0
-                while i < len(words) and words[i].isspace():
-                    delete_chars += len(words[i])
-                    i += 1
-                    
-                if i < len(words):
-                    delete_chars += len(words[i])
+            while True:
+                prev_pos = editor.index(f"{pos} - 1 char")
+                if prev_pos == line_start:
+                    delete_start = line_start
+                    break
+                char = editor.get(prev_pos, pos)
                 
-                delete_start = f"{cursor_pos} - {delete_chars} chars" if delete_chars > 0 else cursor_pos
-    
+                if char.isspace():
+                    if in_word:
+                        delete_start = pos
+                        break
+                    pos = prev_pos
+                else:
+                    in_word = True
+                    pos = prev_pos
+            if not 'delete_start' in locals():
+                delete_start = line_start
+                
         if delete_start != cursor_pos:
             editor.delete(delete_start, cursor_pos)
             editor.edit_separator()

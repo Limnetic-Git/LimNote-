@@ -30,7 +30,7 @@
     "python": {
       "patterns": {
         "keyword": {
-          "regex": "\\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\\b"
+          "regex": "\\b(False|None|True|and|as|assert|async|alexey|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\\b"
         },
         "namespace_keyword": {
           "regex": "\\b(import|from|as)\\b"
@@ -234,7 +234,7 @@
   
   "tags": {
     "default": {
-      "keyword": {"foreground": "#CC7832", "font": ["Consolas", 10, "bold"]},
+      "keyword": {"foreground": "#CC7832", "font": ["Consolas", 14, "bold"]},
       "string": {"foreground": "#6A8759"},
       "comment": {"foreground": "#808080", "font": ["Consolas", 10, "italic"]},
       "multiline_comment": {"foreground": "#808080", "font": ["Consolas", 10, "italic"]},

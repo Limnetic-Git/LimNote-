@@ -7,7 +7,7 @@ if __name__ == "__main__":
     app = ctk.CTk()
     ctk.set_appearance_mode("dark")
     
-    app.title("LimNote v2")
+    app.title("LimNote v3")
     
     
     actions_bar = ActionsBar(app)
